@@ -9,6 +9,10 @@ public class CombatHud : MonoBehaviour
     [SerializeField] private Image playerHpFill;
     [SerializeField] private TMP_Text playerHpText;
 
+    // LevelはLvの文字、Exp Fillは経験値バーの色が付く部分。
+    [SerializeField] private TMP_Text levelText;
+    [SerializeField] private Image expFill;
+
     private void Update()
     {
         // シーンに割り当てたプレイヤーの情報を表示する。
@@ -24,5 +28,12 @@ public class CombatHud : MonoBehaviour
 
         // バーの上に「75 / 100」のように表示する。
         playerHpText.text = $"{hp} / {maxHp}";
+
+        // Lvを表示し、次のLvに必要な経験値のうち何割集まったかをバーに表示する。
+        levelText.text = $"Lv.{player.Level:00}";
+        if (player.ExpToNextLevel > 0)
+        {
+            expFill.fillAmount = (float)player.CurrentExp / player.ExpToNextLevel;
+        }
     }
 }
