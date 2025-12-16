@@ -10,12 +10,20 @@ public sealed class CombatHud : MonoBehaviour
     [SerializeField] private Image playerHpFill;
     [SerializeField] private TMP_Text playerHpText;
 
+    [Header("Step12.4: レベルと経験値")]
+    [SerializeField] private TMP_Text levelText;
+    [SerializeField] private Image expFill;
+
     private void LateUpdate()
     {
         if (player == null)
             return;
 
         ShowHp(player, playerHpFill, playerHpText);
+        if (expFill != null)
+            expFill.fillAmount = Ratio(player.CurrentExp, player.ExpToNextLevel);
+        if (levelText != null)
+            levelText.SetText("Lv.{0:00}", player.Level);
     }
 
     private static void ShowHp(StatusManager status, Image fill, TMP_Text text)
