@@ -155,7 +155,7 @@ public class EnemyAI : MonoBehaviour
     }
 
     // ⚡ ダメージ検知（イベント）
-    private void OnDamageTaken(Vector3 attackerPosition)
+    private void OnDamageTaken(Vector3 hitPos, Transform attacker)
     {
         if (currentState == EnemyState.Stun) return;
 
@@ -173,7 +173,7 @@ public class EnemyAI : MonoBehaviour
         }
 
         // 3. 物理ノックバック適用
-        ApplyKnockbackForce(attackerPosition);
+        ApplyKnockbackForce(hitPos);
 
         // 4. ステートマシンを再起動（Stun状態から始まる）
         StartCoroutine(MainStateMachine());
