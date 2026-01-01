@@ -2788,6 +2788,19 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb93b35f52d8c3b4dbb8b1b3bf154d8b, type: 3}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1594289727}
+  - {fileID: 3278183694905187099}
+  - {fileID: 1597201445}
+  - {fileID: 1615148723}
+  - {fileID: 2090791917}
+  - {fileID: 1787112319}
+  - {fileID: 1534148462}
+  - {fileID: 1420365248}
+  - {fileID: 1196378905}
 --- !u!1 &1196378904
 GameObject:
   m_ObjectHideFlags: 0
@@ -3521,16 +3534,3 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!1660057539 &9223372036854775807
-SceneRoots:
-  m_ObjectHideFlags: 0
-  m_Roots:
-  - {fileID: 1594289727}
-  - {fileID: 3278183694905187099}
-  - {fileID: 1597201445}
-  - {fileID: 1615148723}
-  - {fileID: 2090791917}
-  - {fileID: 1787112319}
-  - {fileID: 1534148462}
-  - {fileID: 1420365248}
-  - {fileID: 1196378905}
