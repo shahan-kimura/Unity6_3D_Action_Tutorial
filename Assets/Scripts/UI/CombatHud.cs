@@ -14,8 +14,20 @@ public sealed class CombatHud : MonoBehaviour
     [SerializeField] private TMP_Text levelText;
     [SerializeField] private Image expFill;
 
+    [Header("Step13: 護衛対象（未配置なら空欄）")]
+    [SerializeField] private StatusManager payload;
+    [SerializeField] private GameObject payloadGroup;
+    [SerializeField] private Image payloadHpFill;
+    [SerializeField] private TMP_Text payloadHpText;
+
     private void LateUpdate()
     {
+        bool showPayload = payload != null;
+        if (payloadGroup != null && payloadGroup.activeSelf != showPayload)
+            payloadGroup.SetActive(showPayload);
+
+        if (showPayload)
+            ShowHp(payload, payloadHpFill, payloadHpText);
         if (player == null)
             return;
 
