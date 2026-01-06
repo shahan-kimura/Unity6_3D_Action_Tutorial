@@ -3816,7 +3816,7 @@ GameObject:
   - component: {fileID: 1831250867}
   - component: {fileID: 1831250868}
   - component: {fileID: 1831250869}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: PlayerRoot
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -4049,6 +4049,8 @@ MonoBehaviour:
   laserPrefab: {fileID: 4435606025123801368, guid: 879d0b58c06107549a36c03eeb2d0d55, type: 3}
   laserSpawner: {fileID: 599142384}
   attackCollider: {fileID: 1033395197}
+  meleeImpulse: 20
+  dashDuration: 0.4
 --- !u!114 &1831250867
 MonoBehaviour:
   m_ObjectHideFlags: 0
