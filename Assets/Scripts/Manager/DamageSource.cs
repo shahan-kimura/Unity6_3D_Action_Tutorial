@@ -1,5 +1,14 @@
 ﻿using UnityEngine;
 
+// Criticalに関するEnum
+public enum CriticalType
+{
+    Normal,          // 通常
+    Critical,        // 黄クリ
+    SuperCritical,   // 橙クリ (今回ロジック対応)
+    HyperCritical    // 赤クリ (今回ロジック対応)
+}
+
 // 「ダメージの発生源」として、攻撃の威力を計算するクラス
 public class DamageSource : MonoBehaviour
 {
@@ -29,8 +38,9 @@ public class DamageSource : MonoBehaviour
         this.ownerStatus = owner;
     }
 
-    public int CalculateDamage()
+    public int CalculateDamage(out CriticalType type)
     {
+        type = CriticalType.Normal;
         // 持ち主がいない場合の安全策
         if (ownerStatus == null) return 0;
 
@@ -40,6 +50,7 @@ public class DamageSource : MonoBehaviour
         // ここで倍率をかけるだけで、外部への通知（bool）はまだ行わない
         if (Random.value < ownerStatus.CurrentCritRate)
         {
+            type = CriticalType.Critical;
             finalDamage *= criticalMultiplier;
 
             // 確認用ログ
