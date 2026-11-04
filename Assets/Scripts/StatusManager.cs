@@ -26,10 +26,10 @@ public class StatusManager : MonoBehaviour
         }
     }
 
-    public void Damage(Vector3 attackerPosition)
+    public void Damage(int damage,Vector3 attackerPosition)
     {
         // HPを減少させ、ダメージエフェクトを発生させる
-        hp--;
+        hp -= damage;
         var effect = Instantiate(damageEffect);
         effect.transform.position = transform.position;
 

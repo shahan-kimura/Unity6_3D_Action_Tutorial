@@ -31,7 +31,7 @@ public class Hitbox : MonoBehaviour
         Vector3 attackerPosition = other.transform.position;
 
         // 被弾側のStatusManagerに通知
-        receiverStatus.Damage(attackerPosition);
+        receiverStatus.Damage(1, attackerPosition);
 
     }
 }
