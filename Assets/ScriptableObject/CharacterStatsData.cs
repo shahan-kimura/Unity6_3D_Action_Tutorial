@@ -24,4 +24,6 @@ public class CharacterStatsData : ScriptableObject
     public int AttackGrowth = 2;            // 攻撃成長率
     public float CritRateGrowth = 0.01f;    // クリ率成長率 (1%)
 
+    [Header("Exp Settings")]
+    public int BaseExpToNext = 100;    // Lv1 -> Lv2 に必要な経験値
 }

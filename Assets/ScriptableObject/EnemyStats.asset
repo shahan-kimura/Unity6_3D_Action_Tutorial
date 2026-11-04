@@ -18,3 +18,4 @@ MonoBehaviour:
   HpGrowth: 10
   AttackGrowth: 2
   CritRateGrowth: 0.01
+  BaseExpToNext: 100

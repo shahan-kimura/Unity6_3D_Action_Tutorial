@@ -17,6 +17,8 @@ public class StatusManager : MonoBehaviour
     // 💡 Step8.12 追加: レベル管理用変数
     [Header("Level System")]
     [SerializeField] private int level = 1; // ここを変えれば敵の強さが変わる
+    [SerializeField] private int currentExp = 0;
+    [SerializeField] private int expToNextLevel;
 
     // 💡 Step8.3 追加: 現在の攻撃力を管理する変数（レベルアップ等で変動可能）
     [SerializeField] private int currentAttack;
@@ -110,6 +112,41 @@ public class StatusManager : MonoBehaviour
         currentAttack = statsData.AttackPower + (levelBonus * statsData.AttackGrowth);
         currentCritRate = statsData.CriticalRate + (levelBonus * statsData.CritRateGrowth);
 
+        // 必要経験値の更新
+        expToNextLevel = statsData.BaseExpToNext + (levelBonus * 50);
+    }
+
+    // 💡 Step8.13 追加: 経験値獲得
+    public void AddExp(int amount)
+    {
+        if (expToNextLevel <= 0)
+        {
+            Debug.LogError("必要経験値が0以下です。Stats DataとBase Exp To Nextを確認してください。");
+            return;
+        }
+
+        currentExp += amount;
+        // Expが一定以上でLvUP関数を呼び出し
+        while (currentExp >= expToNextLevel)
+        {
+            currentExp -= expToNextLevel;
+            LevelUp();
+        }
+    }
+
+    // 💡 Step8.13 追加: レベルアップ処理
+    private void LevelUp()
+    {
+        level++;
+
+        // ステータス再計算
+        UpdateStatus();
+
+        // レベルアップ時はHP全回復
+        hp = maxHp;
+
+        // ログ確認用
+        Debug.Log($"LEVEL UP! Lv.{level} HP:{maxHp} ATK:{currentAttack}");
     }
 
 }
