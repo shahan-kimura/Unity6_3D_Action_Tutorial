@@ -14,6 +14,8 @@ public class StatusManager : MonoBehaviour
     public int CurrentAttack { get { return currentAttack; } }
 
     private int hp ;                             //hp現在値
+    [Header("Effects")]
+    [SerializeField] private DamagePopup popupPrefab;
     [SerializeField] GameObject destroyEffect;  //撃破エフェクト
     [SerializeField] GameObject damageEffect;   //被弾エフェクト
 
@@ -52,6 +54,10 @@ public class StatusManager : MonoBehaviour
         hp -= damage;
         var effect = Instantiate(damageEffect);
         effect.transform.position = transform.position;
+
+        Vector3 spawnPos = transform.position + Vector3.up * 1.5f;
+        var popup = Instantiate(popupPrefab, spawnPos, Quaternion.identity);
+        popup.Setup(damage);
 
         // 💡 Step6.1新規追加：ダメージを受けたことを通知します
         OnDamageTaken?.Invoke(attackerPosition); 
