@@ -5,17 +5,32 @@ using UnityEngine;
 
 public class StatusManager : MonoBehaviour
 {
-    [SerializeField] GameObject MainObject; //このスクリプトをアタッチするオブジェクト
-    [SerializeField] int hp = 3;             //hp現在値
-    [SerializeField] int maxHp = 3;          //いずれmaxHp利用する際に使用
+    // 💡 このキャラクターのステータスデータ
+    [Header("Data Source")]
+    [SerializeField] private CharacterStatsData statsData;
 
+    [SerializeField] GameObject MainObject;  //このスクリプトをアタッチするオブジェクト
+    private int hp ;                             //hp現在値
     [SerializeField] GameObject destroyEffect;  //撃破エフェクト
     [SerializeField] GameObject damageEffect;   //被弾エフェクト
 
     // 💡 Step6.1新規追加：ダメージを受けたことを通知するイベント
     // Vector3は攻撃者の位置。購読者はこれを受け取り、ノックバック方向を計算します。
     public event Action<Vector3> OnDamageTaken; 
-
+    
+    void Start()
+    {
+        // データがあれば、そこからMaxHpを読み込んで初期化
+        if (statsData != null)
+        {
+            hp = statsData.MaxHp;
+        }
+        else
+        {
+            Debug.LogWarning("StatsDataが設定されていません。デフォルト値(100)を使用します。");
+            hp = 100;
+        }
+    }
     // Update is called once per frame
     void Update()
     {
