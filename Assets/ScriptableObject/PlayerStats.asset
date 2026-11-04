@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: PlayerStats
   m_EditorClassIdentifier: 
   MaxHp: 100
+  AttackPower: 10

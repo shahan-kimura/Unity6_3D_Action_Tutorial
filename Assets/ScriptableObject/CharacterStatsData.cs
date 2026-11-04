@@ -12,4 +12,5 @@ public class CharacterStatsData : ScriptableObject
     
     [Header("Base Stats")]
     public int MaxHp = 100;      // 最大HP
+    public int AttackPower = 10; // 基礎攻撃力
 }

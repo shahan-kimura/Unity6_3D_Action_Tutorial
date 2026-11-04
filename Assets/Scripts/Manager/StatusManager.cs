@@ -10,6 +10,9 @@ public class StatusManager : MonoBehaviour
     [SerializeField] private CharacterStatsData statsData;
 
     [SerializeField] GameObject MainObject;  //このスクリプトをアタッチするオブジェクト
+    [SerializeField] private int currentAttack;
+    public int CurrentAttack { get { return currentAttack; } }
+
     private int hp ;                             //hp現在値
     [SerializeField] GameObject destroyEffect;  //撃破エフェクト
     [SerializeField] GameObject damageEffect;   //被弾エフェクト
@@ -24,11 +27,13 @@ public class StatusManager : MonoBehaviour
         if (statsData != null)
         {
             hp = statsData.MaxHp;
+            currentAttack = statsData.AttackPower;
         }
         else
         {
             Debug.LogWarning("StatsDataが設定されていません。デフォルト値(100)を使用します。");
             hp = 100;
+            currentAttack = 10;
         }
     }
     // Update is called once per frame
