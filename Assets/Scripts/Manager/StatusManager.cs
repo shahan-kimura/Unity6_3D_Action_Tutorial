@@ -11,7 +11,13 @@ public class StatusManager : MonoBehaviour
 
     [SerializeField] GameObject MainObject;  //このスクリプトをアタッチするオブジェクト
     private int hp ;                             //hp現在値
-    
+    private int maxHp;                           // 💡 Step8.12 追加: 計算された最大HP（回復時の上限用）
+
+
+    // 💡 Step8.12 追加: レベル管理用変数
+    [Header("Level System")]
+    [SerializeField] private int level = 1; // ここを変えれば敵の強さが変わる
+
     // 💡 Step8.3 追加: 現在の攻撃力を管理する変数（レベルアップ等で変動可能）
     [SerializeField] private int currentAttack;
 
@@ -40,21 +46,11 @@ public class StatusManager : MonoBehaviour
     
     void Start()
     {
-        // データがあれば、そこからMaxHpを読み込んで初期化
-        if (statsData != null)
-        {
-            hp = statsData.MaxHp;
-            currentAttack = statsData.AttackPower;  // 💡 Step8.3 追加: 攻撃力もコピーして初期化
-            currentCritRate = statsData.CriticalRate;
+        // 💡 Step8.12 変更: 初期化処理を「ステータス再計算」メソッドへ置き換え
+        UpdateStatus();
 
-        }
-        else
-        {
-            Debug.LogWarning("StatsDataが設定されていません。デフォルト値(100)を使用します。");
-            hp = 100;
-            currentAttack = 10;                     // 💡 Step8.3 追加: デフォルト攻撃力
-            currentCritRate = 0f;
-        }
+        // HPを最大値で開始
+        hp = maxHp;
     }
     // Update is called once per frame
     void Update()
@@ -91,6 +87,29 @@ public class StatusManager : MonoBehaviour
         effect.transform.position = transform.position;
         Destroy(effect, 5);
         Destroy(MainObject);
+    }
+
+    // 💡 Step8.12 追加: ステータス計算メソッド
+    // ScriptableObject(基本値) + Level(成長分) で現在値を決定する
+    private void UpdateStatus()
+    {
+        if (statsData == null)
+        {
+            // データがない場合のフォールバック
+            maxHp = 100;
+            currentAttack = 10;
+            currentCritRate = 0f;
+            return;
+        }
+
+        // レベル補正値（Lv1が基準なので -1）
+        int levelBonus = level - 1;
+
+        // 計算式: 基礎値 + (レベルボーナス * 成長率)
+        maxHp = statsData.MaxHp + (levelBonus * statsData.HpGrowth);
+        currentAttack = statsData.AttackPower + (levelBonus * statsData.AttackGrowth);
+        currentCritRate = statsData.CriticalRate + (levelBonus * statsData.CritRateGrowth);
+
     }
 
 }
