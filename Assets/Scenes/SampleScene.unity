@@ -969,6 +969,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 591ccd4740207f4438641573b5e9f115, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damageMultiplier: 5
 --- !u!4 &1080449229 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3667946887678727147, guid: 5681276c5622ac1448ef080b4ed4b76c, type: 3}

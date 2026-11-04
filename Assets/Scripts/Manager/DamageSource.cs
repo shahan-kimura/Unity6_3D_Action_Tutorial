@@ -6,6 +6,9 @@ public class DamageSource : MonoBehaviour
     // 持ち主のStatusManagerを保持する変数
     private StatusManager ownerStatus;
 
+    [Header("Attack Specs")]
+    [SerializeField] private float damageMultiplier = 1.0f;
+
     void Start()
     {
         if (ownerStatus == null)
@@ -21,7 +24,7 @@ public class DamageSource : MonoBehaviour
     }
 
     // 💡 メソッドで持ち主の現在攻撃力からダメージを計算する
-    // 攻撃ごとの倍率は次のステップで追加する
+    // 基礎攻撃力に攻撃ごとの倍率を掛ける
     public int CalculateDamage()
     {
         // 持ち主がいない場合の安全策
@@ -32,7 +35,7 @@ public class DamageSource : MonoBehaviour
         // StatusManagerで「変数の値を返す」ように修正されたプロパティです。
         int baseAttack = ownerStatus.CurrentAttack;
 
-        // 持ち主の現在攻撃力をダメージとして返す
-        return baseAttack;
+        // 倍率を掛けた結果を整数に直して返す
+        return Mathf.RoundToInt(baseAttack * damageMultiplier);
     }
 }
