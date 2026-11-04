@@ -7,35 +7,45 @@ public class DamageSource : MonoBehaviour
     private StatusManager ownerStatus;
 
     [Header("Attack Specs")]
+    // 💡 攻撃ごとの倍率（Multiplier）を設定
+    // 例: 1.0 = 標準, 0.5 = 弱い, 2.0 = 強い
     [SerializeField] private float damageMultiplier = 1.0f;
+    [SerializeField] private float criticalMultiplier = 2.0f;
 
+    // 💡 Step 8.4 修正: Hitboxと同じロジックで親を探す
+    // これにより、近接攻撃（剣や体当たり）は自動的に機能するようになる
     void Start()
     {
+        // まだ持ち主が登録されていなければ、親から探す
         if (ownerStatus == null)
         {
             ownerStatus = GetComponentInParent<StatusManager>();
         }
     }
 
-    // 外部から動的に持ち主をセットする場合のメソッド
+    // 飛び道具（レーザー）用：親がいないので生成時に外から教える
     public void Initialize(StatusManager owner)
     {
         this.ownerStatus = owner;
     }
 
-    // 💡 メソッドで持ち主の現在攻撃力からダメージを計算する
-    // 基礎攻撃力に攻撃ごとの倍率を掛ける
     public int CalculateDamage()
     {
         // 持ち主がいない場合の安全策
         if (ownerStatus == null) return 0;
 
-        // 💡 1. 持ち主から「今の攻撃力」をもらう
-        // ここでアクセスしている CurrentAttack は、
-        // StatusManagerで「変数の値を返す」ように修正されたプロパティです。
-        int baseAttack = ownerStatus.CurrentAttack;
+        float finalDamage = ownerStatus.CurrentAttack * damageMultiplier;
 
-        // 倍率を掛けた結果を整数に直して返す
-        return Mathf.RoundToInt(baseAttack * damageMultiplier);
+        // 💡 Step 8.4 追加: クリティカル判定
+        // ここで倍率をかけるだけで、外部への通知（bool）はまだ行わない
+        if (Random.value < ownerStatus.CurrentCritRate)
+        {
+            finalDamage *= criticalMultiplier;
+
+            // 確認用ログ
+            Debug.Log("Critical Hit! Damage: " + finalDamage);
+        }
+
+        return Mathf.RoundToInt(finalDamage);
     }
 }
