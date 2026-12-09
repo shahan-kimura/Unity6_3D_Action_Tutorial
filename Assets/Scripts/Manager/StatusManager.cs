@@ -76,6 +76,9 @@ public class StatusManager : MonoBehaviour
     public void Damage(int damage, Vector3 hitPos, CriticalType type, Transform attacker)
 
     {
+        // Step10.2: 撃破済みなら被弾通知・効果・HP変更をしない。
+        if (isDead) return;
+
         // HPを減少させ、ダメージエフェクトを発生させる
         hp -= damage;
         var effect = Instantiate(damageEffect);
